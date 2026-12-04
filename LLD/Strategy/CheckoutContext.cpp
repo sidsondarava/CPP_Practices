@@ -12,5 +12,9 @@ void CheckoutContext::set_payment_strategy(unique_ptr<PaymentStrategy> payStrate
 
 void CheckoutContext::execute_payment()
 {
-    paymentStrategy->pay();
+    if (paymentStrategy) {
+        paymentStrategy->pay();
+    } else {
+        cout << "Error: No payment strategy set." << endl;
+    }
 }
