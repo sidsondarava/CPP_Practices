@@ -1,6 +1,7 @@
 #include "String.h"
 #include <cstring> //strcpt,strlen
 #include <utility> //move, swap
+#include <cassert> //assert
 
 String::String():buffer(new char[1]{'\0'})
 {
@@ -98,6 +99,26 @@ std::ostream& operator<< (std::ostream& os, const String& str)
 {
     str.buffer != nullptr ? os << str.buffer : os << "";
     return os;
+}
+
+char & String::at(std::size_t idx)
+{
+    assert(idx < length);
+    return buffer[idx];
+}
+const char & String::at(std::size_t idx) const
+{
+    assert(idx < length);
+    return buffer[idx];
+}
+char & String::operator [] (std::size_t idx)
+{
+    return buffer[idx];
+}
+
+const char & String::operator [](std::size_t idx) const
+{
+    return buffer[idx];
 }
 
 String::~String()

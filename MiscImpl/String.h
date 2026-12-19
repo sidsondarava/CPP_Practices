@@ -22,6 +22,10 @@ public:
     std::size_t size() const noexcept;
     const char* c_str() const noexcept;
     friend std::ostream& operator<< (std::ostream& os, const String& str);
+    char & at(std::size_t idx);
+    const char & at(std::size_t idx) const;
+    char & operator [] (std::size_t idx);
+    const char & operator [](std::size_t idx) const;
     ~String();
 };
 
